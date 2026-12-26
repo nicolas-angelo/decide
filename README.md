@@ -39,9 +39,19 @@ bun add decide-ai
 
 Or use `npm install decide-ai`, `pnpm add decide-ai`, or `yarn add decide-ai`.
 
+## Skill for coding agents
+
+If you use Claude Code, Codex, or Cursor, add the Decide AI skill to your project.
+
+```sh
+bunx --bun skills add nicolas-angelo/decide
+```
+
 ## Quick start
 
-Set `AI_GATEWAY_API_KEY` in your server environment. By default, Decide uses Jev through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/modalities/decision). You can also [try it without a key](#test-without-an-api-key).
+Set `AI_GATEWAY_API_KEY` in your server environment.
+
+By default, Decide uses Jev through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/modalities/decision). You can also [try it without a key](#test-without-an-api-key).
 
 ```ts
 import { createDecisions } from 'decide-ai'

@@ -19,7 +19,7 @@ Run `bun run fmt`, `bun run fmt:check`, `bun run lint`, `bun run typecheck` and 
 
 ## Public changes
 
-Update README examples when public APIs change. Use `bun run changeset` for releasable changes and include the generated Markdown file in the PR. The release workflow manages version PRs and npm publishing.
+Update README examples and `skills/decide-ai/SKILL.md` when public APIs change. Use `bun run changeset` for releasable changes and include the generated Markdown file in the PR. The release workflow manages version PRs and npm publishing.
 
 Use @ai-sdk/gateway for string IDs. Keep supplied V4 provider instances intact.
 Review src/protocol.ts when Vercel versions its decision model interface.
