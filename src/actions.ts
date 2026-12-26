@@ -46,6 +46,25 @@ function resolveCategories<K extends string>(
 
 type Scale = Check<number> | Parameters<typeof d.score>[0]
 type CollectionOptions = Options & { batchSize?: number }
+type TriageOptions<
+  K extends string,
+  M extends Mode,
+> = CollectionOptions & {
+  by: Check<K>
+  priority: Check<number>
+  include?: Check<boolean>
+  output?: M
+}
+type TriageRow<T, K extends string> = {
+  item: T
+  category: K
+  priority: number
+  probability: number | undefined
+  confidence: number | undefined
+}
+type TriageResult<T, K extends string, M extends Mode> = {
+  [C in K]: Response<M, T, TriageRow<T, C>>[]
+}
 type Assessment<T> = {
   evaluateDetailed: (
     input: Input,
@@ -636,8 +655,64 @@ export function actions(defaults: EvaluateOptions) {
     }
   }
 
+  async function triage<T, K extends string, M extends Mode = 'simple'>(
+    items: readonly T[],
+    { by, priority, include, output, ...options }: TriageOptions<K, M>
+  ): Promise<TriageResult<T, K, M>> {
+    const { names } = resolveCategories(by)
+    const checks = schema({
+      category: by,
+      priority,
+      ...(include && { include }),
+    })
+    const results = await checks.evaluateAll(items, {
+      ...options,
+      output: 'detailed',
+    })
+    const groups = Object.fromEntries(
+      names.map(key => [key, []])
+    ) as Record<K, TriageRow<T, K>[]>
+    results.forEach((result, i) => {
+      if (result.include?.value === false) return
+      const { value: category, confidence } = result.category
+      const probability =
+        'probability' in result.category
+          ? result.category.probability
+          : undefined
+      groups[category].push({
+        item: items[i],
+        category,
+        priority: result.priority.value,
+        probability,
+        confidence,
+      })
+    })
+    return Object.fromEntries(
+      names.map(key => {
+        const rows = groups[key as K].sort(
+          (a, b) => b.priority - a.priority
+        )
+        return [
+          key,
+          output === 'detailed' ? rows : rows.map(row => row.item),
+        ]
+      })
+    ) as TriageResult<T, K, M>
+  }
+
   return {
     ...api,
+    beta: {
+      triage,
+      safe: {
+        triage<T, K extends string, M extends Mode = 'simple'>(
+          items: readonly T[],
+          options: TriageOptions<K, M>
+        ) {
+          return attempt(() => triage(items, options))
+        },
+      },
+    },
     safe,
     schema,
     boolean(question: string, config: Options = {}) {
