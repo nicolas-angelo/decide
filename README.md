@@ -1,6 +1,6 @@
 <div align="center">
   <img src="logo.svg" width="200px" align="center" alt="Decide logo" />
-  <h1 align="center">Decide</h1>
+  <h1 align="center">Decide AI</h1>
   <p align="center">
    A TypeScript library for expressing, composing and evaluating judgments with AI.
     <br/>
@@ -8,6 +8,13 @@
   </p>
 </div>
 <br/>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/decide-ai"><img alt="npm version: decide-ai" src="https://img.shields.io/npm/v/decide-ai.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://github.com/nicolas-angelo/decide/actions?query=branch%3Amain"><img alt="Decide CI status" src="https://img.shields.io/github/actions/workflow/status/nicolas-angelo/decide/release.yml.svg?event=push&amp;branch=main&amp;style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://github.com/nicolas-angelo/decide/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/nicolas-angelo/decide.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://skills.sh/nicolas-angelo/decide"><img alt="skills.sh" src="https://skills.sh/b/nicolas-angelo/decide?style=for-the-badge" height="28"></a>
+</p>
 
 ## What is Decide?
 
