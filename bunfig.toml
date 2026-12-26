@@ -1,0 +1,21 @@
+[fmt]
+useTabs = false
+tabWidth = 2
+printWidth = 75
+singleQuote = true
+arrowParens = "avoid"
+trailingComma = "es5"
+semi = false
+sortImports = false
+ignorePatterns = ["dist/"]
+
+[lint]
+ignorePatterns = ["dist/"]
+
+[test]
+pathIgnorePatterns = [
+  "test/integration/**",
+  "test/live/**",
+  "test/types/**",
+  "test/fixtures/**",
+]
