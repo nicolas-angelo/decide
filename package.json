@@ -1,5 +1,7 @@
 {
   "name": "decide-ai",
+  "description": "A TypeScript library for decision-driven programming. Express, compose and evaluate judgments with AI.",
+  "packageManager": "bun@1.5.0",
   "author": "Nicolas Angelo (https://github.com/nicolas-angelo)",
   "license": "MIT",
   "homepage": "https://github.com/nicolas-angelo/decide#readme",
@@ -8,13 +10,12 @@
   },
   "keywords": [
     "ai",
-    "typescript",
-    "decision-models",
     "ai-sdk",
+    "jev",
+    "decision-models",
     "semantic-validation",
     "standard-schema",
-    "classification",
-    "routing"
+    "classification"
   ],
   "repository": {
     "type": "git",
@@ -22,6 +23,10 @@
   },
   "version": "0.1.2",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "skills"
@@ -69,6 +74,10 @@
     "build:docs": "turbo run docs:build",
     "check:docs": "turbo run docs:check"
   },
+  "dependencies": {
+    "@ai-sdk/gateway": "4.0.180",
+    "@types/json-schema": "7"
+  },
   "devDependencies": {
     "@ai-sdk/typesafe-ai": "^3.0.59",
     "@changesets/cli": "^3.2.0",
@@ -80,15 +89,5 @@
     "turbo": "^2.11.17",
     "typescript": "^7.1.2",
     "@standard-schema/spec": "^1.1.0"
-  },
-  "description": "A TypeScript library for decision-driven programming.",
-  "packageManager": "bun@1.5.0",
-  "publishConfig": {
-    "access": "public"
-  },
-  "sideEffects": false,
-  "dependencies": {
-    "@ai-sdk/gateway": "4.0.180",
-    "@types/json-schema": "7"
   }
 }
