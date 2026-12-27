@@ -22,6 +22,9 @@
   },
   "version": "0.1.2",
   "type": "module",
+  "bin": {
+    "decide": "./dist/cli.js"
+  },
   "files": [
     "dist",
     "skills"

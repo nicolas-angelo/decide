@@ -74,6 +74,31 @@ const wantsRefund = await decision.is(
 // boolean
 ```
 
+## Use the CLI
+
+Pipe text into a decision with Bun and the same gateway key.
+
+```sh
+git diff | bunx --package decide-ai decide is "Removes a public API"
+echo "Where is my invoice?" | bunx --package decide-ai decide classify billing support
+```
+
+Use `choose` for alternatives or `score "Urgency" low medium high` for a weighted score. Add `--detailed` for model metadata.
+
+Save a reusable definition in `release.ts`.
+
+```ts
+import { createDecisions } from 'decide-ai'
+
+export default createDecisions().boolean('Removes a public API')
+```
+
+```sh
+git diff | bunx decide run ./release.ts
+```
+
+Install `decide-ai` locally for this example. Only run trusted files. They execute as code with access to your environment. Use `--json` for structured stdin. With `is --quiet`, exit codes are 0 for true, 1 for false, 2 for errors and 3 when the answer falls below `--min-probability`.
+
 ## Basic Usage
 
 ### Evaluate a condition
