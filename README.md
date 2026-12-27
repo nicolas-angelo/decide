@@ -16,6 +16,15 @@
   <a href="https://www.skills.sh/nicolas-angelo/decide/decide-ai"><img alt="skills.sh: decide-ai" src="https://img.shields.io/badge/skills.sh-decide--ai-000000?style=for-the-badge&amp;labelColor=000000&amp;color=2563eb" height="28"></a>
 </p>
 
+<p align="center">
+  <a href="https://trydecide.vercel.app">Documentation</a> ·
+    <a href="https://trydecide.vercel.app/playground">Playground</a>
+</p>
+
+> [!WARNING]
+> **Decide AI is experimental and likely to change between releases.**
+> Not recommended for production use.
+
 ## What is Decide?
 
 **Decide is a TypeScript library for expressing, composing and evaluating judgments with AI.**
@@ -27,17 +36,6 @@ if (await decision.is('The customer wants a refund', message)) {
   await openRefundRequest(message)
 }
 ```
-
-## Features
-
-- 🧠 Express conditions and control flow in natural language
-- 📊 Filter, rank and categorize data using natural language
-- ✅ Add semantic validation to any Standard Schema-compatible validator
-- 🎯 Inspect model probabilities and configure decision thresholds
-- ⚡ Automatically batch decisions for fewer model requests and faster execution
-- 💾 Cache decisions with pluggable storage
-- 🔌 Compatible with Vercel AI SDK decision providers
-
 ## Installation
 
 ```sh
@@ -71,10 +69,20 @@ const wantsRefund = await decision.is(
 )
 // boolean
 ```
+## Features
+
+- 🧠 Express conditions and control flow in natural language
+- 📊 Filter, rank and categorize data using natural language
+- ✅ Add semantic validation to any Standard Schema-compatible validator
+- 🎯 Inspect model probabilities and configure decision thresholds
+- ⚡ Automatically batch decisions for fewer model requests and faster execution
+- 💾 Cache decisions with pluggable storage
+- 🔌 Compatible with Vercel AI SDK decision providers
+
 
 ## Documentation
 
-Read the [Decide AI docs](https://trydecide.vercel.app/) or browse the [SDK reference](https://trydecide.vercel.app/reference).
+Check out the [docs](https://trydecide.vercel.app/) or browse the [reference](https://trydecide.vercel.app/reference).
 
 ## Security
 
