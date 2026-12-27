@@ -1,5 +1,6 @@
 import { defaultModel, isDecisionsError } from 'decide-ai'
-import revised, { direct, original } from './decision'
+import { impact as revised } from '../../decisions/release'
+import { direct, original } from './decision'
 import { cases } from './dataset'
 import { holdout } from './holdout'
 import { evidence } from './evidence'

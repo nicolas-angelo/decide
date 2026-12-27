@@ -1,6 +1,7 @@
 import { test, expect } from 'bun:test'
 import { defaultModel } from 'decide-ai'
-import impact, { direct } from './decision'
+import { impact } from '../../decisions/release'
+import { direct } from './decision'
 import { cases } from './dataset'
 import { conventional, resolveRelease, type Impact } from './policy'
 
