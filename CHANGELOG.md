@@ -1,5 +1,11 @@
 # decide-ai
 
+## 0.1.1
+
+### Patch Changes
+
+- 169e633: Organize the bundled coding agent skill under `skills/decide-ai/` and add guidance for choosing, composing and testing decisions.
+
 ## 0.1.0
 
 Initial release of Decide for TypeScript.

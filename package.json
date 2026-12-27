@@ -20,7 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/nicolas-angelo/decide.git"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "files": [
     "dist",
