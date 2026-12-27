@@ -55,7 +55,7 @@
     "fmt:check": "bun fmt --no-script --check",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "turbo run build && changeset publish",
+    "release": "bash .github/smoke/release.sh",
     "test:unit": "bun test --check ./test/unit",
     "test:watch": "bun test --watch ./test/unit",
     "test:update": "bun test --update-snapshots ./test/unit",
