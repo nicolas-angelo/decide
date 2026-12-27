@@ -10,13 +10,17 @@ const decision = createDecisions()
 const message = 'I was charged twice. Can I get one payment back?'
 ```
 
-Decisions become independently configurable, reusable units of application logic. Define a question once, then evaluate it against different inputs. The model runs only when you evaluate the definition.
+## Define once, reuse anywhere
+
+Decisions are independently configurable, reusable units of application logic. Define a condition once, then use it to check a single message or filter an entire inbox. The model runs only when you evaluate the definition.
 
 ```ts
 const refund = decision.boolean('The customer wants a refund')
 
-await refund.evaluate(message)
-await refund.evaluate('Can you send me my last invoice?')
+const wantsRefund = await refund.evaluate(message)
+
+const inbox = [message, 'Can you send me my last invoice?']
+const refundRequests = await decision.filter(inbox, refund)
 ```
 
 ## Choose one answer

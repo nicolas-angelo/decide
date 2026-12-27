@@ -1,0 +1,34 @@
+---
+import { Code } from 'astro:components'
+import Icon from 'blume/components/Icon.astro'
+import { decideCodeTheme } from './code-theme'
+
+const { command } = Astro.props as { command: string }
+---
+
+<div class="package-command">
+  <span class="package-prompt" aria-hidden="true">$</span>
+  <Code code={command} lang="shellscript" theme={decideCodeTheme} inline />
+  <button type="button" class="package-copy" data-copy-command={command} aria-label="Copy command" title="Copy command">
+    <Icon name="copy" size={16} />
+  </button>
+</div>
+
+<script>
+  import { copyText, createCopyFlash } from 'blume/components/copy-feedback.ts'
+
+  const copyButtons = new WeakSet<HTMLButtonElement>()
+  document.addEventListener('astro:page-load', () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-command]')) {
+      if (copyButtons.has(button)) continue
+      copyButtons.add(button)
+      const flash = createCopyFlash(copied => {
+        button.toggleAttribute('data-copied', copied)
+        button.setAttribute('aria-label', copied ? 'Copied' : 'Copy command')
+      }, 'Copied command')
+      button.addEventListener('click', async () => {
+        if (await copyText(button.dataset.copyCommand ?? '')) flash()
+      })
+    }
+  })
+</script>

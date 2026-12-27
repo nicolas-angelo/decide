@@ -1,0 +1,69 @@
+---
+title: Introduction
+description: Decide is a TypeScript library for expressing, composing and evaluating judgments with AI.
+---
+
+<Callout type="warning" title="Decide is experimental">
+  **Decide is not intended for production use.** The API may change between
+  releases. See [Security](#security) for guidance on handling model
+  decisions.
+</Callout>
+
+## What is Decide?
+
+Decide brings AI-powered judgment into everyday application logic. Describe what you want to evaluate in plain language, and define how the result fits into your application.
+
+Use decisions to control execution, validate input, transform data, or organize collections.
+
+```ts
+const wantsToCancel = await decision.is(
+  'The customer wants to cancel their subscription',
+  ticket
+)
+
+if (wantsToCancel) {
+  await sendDiscountOffer(customer)
+}
+```
+
+## Why Decide?
+
+Some decisions are easy to describe but difficult to express in code. Traditionally, developers have relied on increasingly complex rules or human intervention to make them.
+
+**AI changes what’s possible. Decide changes how you program it.**
+
+You can make a judgment with a single AI API call. The work adds up when you need to reuse it across your application, handle uncertain answers, and test every outcome.
+
+- **Strongly typed.** TypeScript infers the possible answers from your decision definitions.
+- **Composable.** Combine individual judgments into a schema and reuse them in control flow, validation, and collections.
+- **Configurable.** Switch between decision models and providers without rewriting your application logic. Set probability thresholds, timeouts, and caching defaults globally or per decision.
+- **Efficient.** Decide automatically batches compatible questions into fewer model requests.
+- **Testable.** Use mock models to exercise every branch without calling a provider.
+
+## Security
+
+**Treat model decisions as untrusted input.**
+
+- Keep decision instructions separate from user-supplied content.
+- Use decisions to classify intent and recommend actions.
+- Enforce authorization and business rules independently before executing sensitive operations.
+- Never rely on model probability as a security boundary.
+
+A model can recognize that a customer wants a refund. Your application still needs to verify that the customer owns the order and that the order qualifies for a refund.
+
+## Where to start
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" href="/quickstart" icon="rocket">
+    Install Decide and run your first decision with Jev.
+  </Card>
+  <Card title="Control flow" href="/control-flow" icon="split">
+    Route an input to the handler that matches its intent.
+  </Card>
+  <Card title="Testing" href="/testing" icon="flask-conical">
+    Test your logic with a mock model and no API key.
+  </Card>
+  <Card title="Probabilities" href="/probabilities" icon="scale">
+    Set a threshold and flag uncertain decisions for review.
+  </Card>
+</CardGroup>

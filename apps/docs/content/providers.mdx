@@ -1,0 +1,54 @@
+---
+title: Providers
+description: Choose a decision model through Vercel AI Gateway or connect directly to any AI SDK-compatible provider.
+---
+
+## Vercel AI Gateway
+
+Decide uses Vercel AI Gateway by default, so you can get started with a single API key.
+
+Create an [AI Gateway API key](https://vercel.com/dashboard/ai-gateway/api-keys) and add it to your `.env` file.
+
+```env
+AI_GATEWAY_API_KEY=your_api_key
+```
+
+Decide automatically picks up your API key and uses `typesafe-ai/jev` as the default decision model.
+
+To use a different model or pin a specific version, pass its model ID to `createDecisions()`.
+
+```ts
+import { createDecisions } from 'decide-ai'
+
+const decision = createDecisions({
+  model: 'typesafe-ai/jev-1.16.0',
+})
+```
+
+See [Authentication](/authentication) to use Vercel OIDC or bring your own provider keys.
+
+## Connect directly to a provider
+
+Decide works with any AI SDK-compatible [decision model](https://ai-sdk.dev/docs/ai-sdk-core/decisions) provider.
+
+To use OpenAI, install `@ai-sdk/openai`.
+
+<TabbedSnippet
+  commands={{
+    bun: 'bun add @ai-sdk/openai',
+    npm: 'npm install @ai-sdk/openai',
+    pnpm: 'pnpm add @ai-sdk/openai',
+    yarn: 'yarn add @ai-sdk/openai',
+  }}
+/>
+
+Set `OPENAI_API_KEY` in your `.env` file, then pass the model to Decide.
+
+```ts
+import { openai } from '@ai-sdk/openai'
+import { createDecisions } from 'decide-ai'
+
+const decision = createDecisions({
+  model: openai.decisionModel('gpt-6-luna'),
+})
+```
