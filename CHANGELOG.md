@@ -1,5 +1,11 @@
 # decide-ai
 
+## 0.1.2
+
+### Patch Changes
+
+- 97cd2d9: Republish with an updated npm CLI to refresh the package README. No runtime changes.
+
 ## 0.1.1
 
 ### Patch Changes
