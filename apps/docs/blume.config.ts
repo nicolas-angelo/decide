@@ -39,6 +39,7 @@ export default defineConfig({
   },
   navigation: {
     actions: [
+      { href: '/playground', label: 'Playground' },
       {
         href: 'https://github.com/nicolas-angelo/decide',
         label: 'GitHub',

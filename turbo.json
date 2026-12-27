@@ -8,13 +8,18 @@
     "docs:dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["PORT", "SITE_URL"]
+      "passThroughEnv": ["PORT", "SITE_URL"],
+      "dependsOn": ["build"]
     },
-    "docs:check": { "inputs": ["apps/docs/**"] },
+    "docs:check": {
+      "inputs": ["apps/docs/**"],
+      "dependsOn": ["build"]
+    },
     "docs:build": {
       "inputs": ["apps/docs/**"],
       "env": ["SITE_URL"],
-      "outputs": ["apps/docs/dist/**"]
+      "outputs": ["apps/docs/dist/**"],
+      "dependsOn": ["build"]
     }
   }
 }

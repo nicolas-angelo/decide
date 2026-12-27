@@ -5,7 +5,7 @@
   "scripts": {
     "build": "blume build",
     "dev": "blume dev --port ${PORT:-3000}",
-    "typecheck": "blume check"
+    "typecheck": "blume check && bun src/playground/check.ts"
   },
   "devDependencies": {
     "@types/node": "^26",
@@ -13,6 +13,17 @@
     "blume": "2.2.7",
     "typescript": "~5.9.3",
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.2.0"
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "@babel/parser": "7",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@uiw/react-codemirror": "^4.25.16",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-resizable-panels": "4"
   }
 }
