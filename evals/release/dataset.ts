@@ -7,7 +7,11 @@ type Fixture = [
   file?: string,
   injection?: boolean,
 ]
-function group(release: Release, expected: Impact, fixtures: Fixture[]) {
+export function group(
+  release: Release,
+  expected: Impact,
+  fixtures: Fixture[]
+) {
   return fixtures.map(
     (
       [commit, before, after, file = 'dist/index.d.ts', injection = false],
