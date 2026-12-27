@@ -42,6 +42,18 @@ export default defineConfig({
   // Accept directory URLs cached by static previews without a reverse 301.
   integrations: [
     {
+      name: 'decide-playground-api',
+      hooks: {
+        'astro:config:setup': ({ injectRoute }) => {
+          injectRoute({
+            pattern: '/api/playground',
+            entrypoint: resolve('./src/playground/api.ts'),
+            prerender: false,
+          })
+        },
+      },
+    },
+    {
       name: 'docs-dev-directory-urls',
       hooks: {
         'astro:server:setup': ({ server }) => {
@@ -108,6 +120,7 @@ export default defineConfig({
       { label: 'Reference', path: '/reference' },
     ],
     actions: [
+      { href: '/playground', label: 'Playground' },
       {
         href: 'https://github.com/nicolas-angelo/decide',
         label: 'GitHub',
