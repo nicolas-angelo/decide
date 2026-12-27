@@ -7,7 +7,7 @@ description: Set up credentials for Vercel AI Gateway or connect with your provi
 
 For local development, create an [AI Gateway API key](https://vercel.com/dashboard/ai-gateway/api-keys) and add it to your `.env` file.
 
-```env
+```sh title=".env"
 AI_GATEWAY_API_KEY=your_api_key
 ```
 
@@ -27,7 +27,7 @@ Your app still authenticates with AI Gateway using an API key or OIDC. Gateway u
 
 When you [connect directly to a provider](/providers#connect-directly-to-a-provider), its SDK reads its own credentials. For example, the OpenAI provider reads this variable from your environment.
 
-```env
+```sh title=".env"
 OPENAI_API_KEY=your_api_key
 ```
 
