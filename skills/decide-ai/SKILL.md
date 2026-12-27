@@ -37,6 +37,15 @@ if (await decision.is('The customer wants a refund', message)) {
 
 Use an inline call for a single decision. Define it once when several callers share the same criteria. Combine related checks in a schema so compatible questions can share a model request.
 
+## Security
+
+**Treat model decisions as untrusted input.**
+
+- Keep decision instructions separate from user-supplied content.
+- Use decisions to classify intent and recommend actions.
+- Enforce authorization and business rules independently before executing sensitive operations.
+- Never rely on model probability as a security boundary.
+
 ## References
 
 Read only the references relevant to the task.

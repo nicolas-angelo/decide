@@ -13,7 +13,7 @@
   <a href="https://www.npmjs.com/package/decide-ai"><img alt="npm version: decide-ai" src="https://img.shields.io/npm/v/decide-ai.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
   <a href="https://github.com/nicolas-angelo/decide/actions?query=branch%3Amain"><img alt="Decide CI status" src="https://img.shields.io/github/actions/workflow/status/nicolas-angelo/decide/release.yml.svg?event=push&amp;branch=main&amp;style=for-the-badge&amp;labelColor=000000" height="28"></a>
   <a href="https://github.com/nicolas-angelo/decide/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/nicolas-angelo/decide.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
-  <a href="https://skills.sh/nicolas-angelo/decide"><img alt="skills.sh" src="https://skills.sh/b/nicolas-angelo/decide?style=for-the-badge" height="28"></a>
+  <a href="https://www.skills.sh/nicolas-angelo/decide/decide-ai"><img alt="skills.sh: decide-ai" src="https://img.shields.io/badge/skills.sh-decide--ai-000000?style=for-the-badge&amp;labelColor=000000&amp;color=2563eb" height="28"></a>
 </p>
 
 ## What is Decide?
@@ -612,6 +612,17 @@ const urgent = await local.is(
 ```
 
 Inspect `model.calls` to see which questions and inputs your code sent.
+
+## Security
+
+**Treat model decisions as untrusted input.**
+
+- Keep decision instructions separate from user-supplied content.
+- Use decisions to classify intent and recommend actions.
+- Enforce authorization and business rules independently before executing sensitive operations.
+- Never rely on model probability as a security boundary.
+
+A model can recognize that a customer wants a refund. Your application still needs to verify that the customer owns the order and that the order qualifies for a refund.
 
 ## Choose a model
 
