@@ -36,6 +36,7 @@ if (await decision.is('The customer wants a refund', message)) {
   await openRefundRequest(message)
 }
 ```
+
 ## Installation
 
 ```sh
@@ -69,6 +70,7 @@ const wantsRefund = await decision.is(
 )
 // boolean
 ```
+
 ## Features
 
 - 🧠 Express conditions and control flow in natural language
@@ -78,7 +80,6 @@ const wantsRefund = await decision.is(
 - ⚡ Automatically batch decisions for fewer model requests and faster execution
 - 💾 Cache decisions with pluggable storage
 - 🔌 Compatible with Vercel AI SDK decision providers
-
 
 ## Documentation
 
