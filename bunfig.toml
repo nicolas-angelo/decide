@@ -14,6 +14,7 @@ ignorePatterns = ["dist/"]
 
 [test]
 pathIgnorePatterns = [
+  "evals/**",
   "test/integration/**",
   "test/live/**",
   "test/types/**",

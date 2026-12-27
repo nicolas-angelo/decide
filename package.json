@@ -60,6 +60,8 @@
     "test:watch": "bun test --watch ./test/unit",
     "test:update": "bun test --update-snapshots ./test/unit",
     "test:integration": "bun run build && bun test --check --path-ignore-patterns \"\" ./test/integration",
+    "eval": "bun run eval:release",
+    "eval:release": "bun run typecheck && bun test --path-ignore-patterns \"\" --timeout 360000 ./evals/release",
     "test:live": "bun run typecheck && bun test --check --path-ignore-patterns \"\" --timeout 15000 ./test/live"
   },
   "devDependencies": {
