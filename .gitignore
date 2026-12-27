@@ -3,3 +3,7 @@ dist/
 .env*
 *.tgz
 .turbo/
+.blume/
+.blume-verify/
+.astro/
+.vercel/

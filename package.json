@@ -60,7 +60,14 @@
     "test:watch": "bun test --watch ./test/unit",
     "test:update": "bun test --update-snapshots ./test/unit",
     "test:integration": "bun run build && bun test --check --path-ignore-patterns \"\" ./test/integration",
-    "test:live": "bun run typecheck && bun test --check --path-ignore-patterns \"\" --timeout 15000 ./test/live"
+    "test:live": "bun run typecheck && bun test --check --path-ignore-patterns \"\" --timeout 15000 ./test/live",
+    "docs:install": "bun install --cwd apps/docs --frozen-lockfile",
+    "docs:dev": "bun run --cwd apps/docs dev",
+    "docs:build": "bun run --cwd apps/docs build",
+    "docs:check": "bun run --cwd apps/docs typecheck",
+    "dev": "turbo run docs:dev",
+    "build:docs": "turbo run docs:build",
+    "check:docs": "turbo run docs:check"
   },
   "devDependencies": {
     "@ai-sdk/typesafe-ai": "^3.0.59",

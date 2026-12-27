@@ -1,0 +1,18 @@
+{
+  "name": "@decide/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "blume build",
+    "dev": "blume dev --port ${PORT:-3000}",
+    "typecheck": "blume check"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "astro": "^7.5.3",
+    "blume": "2.2.7",
+    "typescript": "~5.9.3",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.2.0"
+  }
+}

@@ -1,6 +1,20 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
-    "build": { "outputs": ["dist/**"] }
+    "build": {
+      "inputs": ["src/**", "tsconfig*.json"],
+      "outputs": ["dist/**"]
+    },
+    "docs:dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["PORT", "SITE_URL"]
+    },
+    "docs:check": { "inputs": ["apps/docs/**"] },
+    "docs:build": {
+      "inputs": ["apps/docs/**"],
+      "env": ["SITE_URL"],
+      "outputs": ["apps/docs/dist/**"]
+    }
   }
 }
