@@ -15,13 +15,22 @@ const message = 'I was charged twice. Can I get one payment back?'
 ```ts
 const refund = decision.boolean('The customer wants a refund')
 const answer = await refund.evaluate(message, { output: 'detailed' })
+```
 
-console.log(answer.value, answer.probability)
+Example output
+
+```json
+{
+  "value": true,
+  "probability": 0.98
+}
 ```
 
 For booleans and choices, `probability` belongs to the selected value. If the model gives **yes** a probability of 0.02, the result is `{ value: false, probability: 0.98 }`.
 
-A provider can also report its own `confidence`. The two numbers can differ. A weighted score has a distribution over levels when available, but no single selected level.
+A provider can also report its own `confidence`. The two numbers can differ.
+
+When the model returns probabilities for each level, the score is a [weighted average](https://ai-sdk.dev/docs/ai-sdk-core/decisions) across those levels. It can fall between two levels, so there’s no single selected level to report a probability for.
 
 ## Set a probability threshold
 

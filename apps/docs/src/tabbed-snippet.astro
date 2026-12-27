@@ -1,0 +1,77 @@
+---
+import PackageCommand from './package-command.astro'
+import Tab from 'blume/components/content/Tab.astro'
+import Tabs from 'blume/components/content/Tabs.astro'
+
+interface Props {
+  commands: Record<string, string>
+  defaultValue?: string
+}
+
+const { commands, defaultValue = 'bun' } = Astro.props
+const options = Object.entries(commands)
+const defaultTabIndex = Math.max(0, options.findIndex(([id]) => id === defaultValue))
+---
+
+<div class="not-prose" data-package-manager-snippet>
+  <Tabs inline borderBottom={false} hash={false} syncKey="package-manager" {defaultTabIndex}>
+    {options.map(([id, command]) => (
+      <Tab title={id}>
+        <PackageCommand command={command} />
+      </Tab>
+    ))}
+  </Tabs>
+</div>
+
+<script>
+  const storageKey = 'decide:package-manager'
+  const syncEvent = 'blume-tabs-change'
+  const syncKey = 'package-manager'
+  const selector = '[data-package-manager-snippet] blume-tabs'
+  const packageManagers = new Set(['bun', 'npm', 'pnpm', 'yarn'])
+
+  function readPreference() {
+    try {
+      return localStorage.getItem(storageKey)
+    } catch {
+      return null
+    }
+  }
+
+  let preference = readPreference()
+
+  function syncSnippets() {
+    if (!preference) return
+    document.dispatchEvent(new CustomEvent(syncEvent, {
+      detail: { key: syncKey, title: preference },
+    }))
+  }
+
+  document.addEventListener(syncEvent, event => {
+    const { key, title } = (event as CustomEvent<{ key?: string; title: string }>).detail
+    if ((key && key !== syncKey) || !packageManagers.has(title) || preference === title) return
+    preference = title
+    try {
+      localStorage.setItem(storageKey, title)
+    } catch {
+      // Keep the selection in memory during client-side navigation.
+    }
+    if (key !== syncKey) syncSnippets()
+  })
+
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey) return
+    preference = readPreference()
+    syncSnippets()
+  })
+
+  async function initializeSnippets() {
+    await customElements.whenDefined('blume-tabs')
+    for (const tabs of document.querySelectorAll(selector)) {
+      tabs.querySelector('[role="tablist"]')?.setAttribute('aria-label', 'Package manager')
+    }
+    syncSnippets()
+  }
+
+  document.addEventListener('astro:page-load', initializeSnippets)
+</script>

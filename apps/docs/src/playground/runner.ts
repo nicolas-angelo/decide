@@ -1,20 +1,30 @@
+import { bindings } from './bindings'
 import { parse, type parseExpression } from '@babel/parser'
-import { createDecisions } from '../../../../dist/index.js'
+import {
+  createDecisions,
+  type DecisionProvider,
+} from '../../../../dist/index.js'
 import { mockDecision } from '../../../../dist/testing.js'
 
-const ticket = '"I was charged twice. Can I get a refund?"'
+const ticket = JSON.stringify(
+  { input: 'I was charged twice. Can I get a refund?' },
+  null,
+  2
+)
 const topics = `{
   billing: 'Invoices, charges and refunds',
   support: 'Sign-in problems or errors',
   other: 'Anything else',
 }`
 const inbox = JSON.stringify(
-  [
-    'Can I get a refund?',
-    'I get an error at sign-in.',
-    'Do you offer a student discount?',
-    'Please send the invoice.',
-  ],
+  {
+    messages: [
+      'Can I get a refund?',
+      'I get an error at sign-in.',
+      'Do you offer a student discount?',
+      'Please send the invoice.',
+    ],
+  },
   null,
   2
 )
@@ -47,7 +57,11 @@ await topic.evaluate(input)`,
 })
 
 await urgency.evaluate(input)`,
-    input: '"Our team is unable to work."',
+    input: JSON.stringify(
+      { input: 'Our team is unable to work.' },
+      null,
+      2
+    ),
   },
   {
     name: 'Assess ticket',
@@ -67,13 +81,43 @@ await assessment.evaluate(input)`,
     name: 'Group messages',
     code: `const topics = ${topics}
 
-await decision.categorize(input, topics)`,
+await decision.categorize(messages, topics)`,
     input: inbox,
   },
   {
     name: 'Filter requests',
-    code: `await decision.filter(input, 'Requests a refund')`,
+    code: `await decision.filter(messages, 'Requests a refund')`,
     input: inbox,
+  },
+  {
+    name: 'Triage',
+    experimental: true,
+    code: `const area = decision.options({
+  editor: 'Editor and formatting bugs',
+  export: 'Export and download bugs',
+})
+const impact = decision.score({
+  instructions: 'How disruptive is the bug?',
+  levels: ['Cosmetic', 'Workaround available', 'Work stopped'],
+})
+
+await decision.beta.triage(issues, {
+  by: area,
+  priority: impact,
+  include: decision.boolean('Reports a bug'),
+})`,
+    input: JSON.stringify(
+      {
+        issues: [
+          'Cosmetic bug in the editor toolbar.',
+          'Export bug. A workaround is available.',
+          'Editor crash bug. Work stopped.',
+          'Can I suggest a feature?',
+        ],
+      },
+      null,
+      2
+    ),
   },
 ]
 
@@ -138,7 +182,7 @@ function createPreview() {
     return { type: 'score', score, probabilities }
   })
   return {
-    decision: createDecisions({ model }),
+    decision: createDecisions<DecisionProvider>({ model }),
     stats: () => ({
       requests: model.calls.length,
       probabilities: count === 1 ? probabilities : {},
@@ -177,12 +221,16 @@ function labels(value: unknown) {
   return value as Record<string, string>
 }
 
-export async function runDecision(code: string, input: string) {
+export async function runDecision(
+  code: string,
+  input: string,
+  preview: ReturnType<typeof createPreview> = createPreview()
+) {
   if (code.length > 8000 || input.length > 16000)
     throw new Error('Use a smaller example.')
   const start = performance.now()
-  const { decision, stats } = createPreview()
-  const data = new Map<string, unknown>([['input', JSON.parse(input)]])
+  const { decision, stats } = preview
+  const data = bindings(input)
   const definitions = new Map<string, Definition>()
   const { program } = parse(code, {
     sourceType: 'module',
@@ -204,7 +252,11 @@ export async function runDecision(code: string, input: string) {
         return null
       case 'Identifier':
         if (data.has(node.name)) return data.get(node.name)
-        throw new Error('Unknown value: ' + node.name)
+        throw new Error(
+          'Unknown variable "' +
+            node.name +
+            '". Define it in Input or declare it with const.'
+        )
       case 'ArrayExpression':
         if (node.elements.length > 32)
           throw new Error('Limit lists to 32 items.')
@@ -247,7 +299,6 @@ export async function runDecision(code: string, input: string) {
       node.type !== 'CallExpression' ||
       node.callee.type !== 'MemberExpression' ||
       node.callee.computed ||
-      node.callee.object.type !== 'Identifier' ||
       node.callee.property.type !== 'Identifier' ||
       node.arguments.some(arg => arg.type === 'SpreadElement')
     ) {
@@ -255,11 +306,44 @@ export async function runDecision(code: string, input: string) {
         'Call a Decide method directly, e.g. await topic.evaluate(input).'
       )
     }
+    const target = node.callee.object
+    const beta =
+      target.type === 'MemberExpression' &&
+      !target.computed &&
+      target.object.type === 'Identifier' &&
+      target.object.name === 'decision' &&
+      target.property.type === 'Identifier' &&
+      target.property.name === 'beta'
+    if (target.type !== 'Identifier' && !beta)
+      throw new Error('Unsupported decision target.')
     return {
-      name: node.callee.object.name,
+      name: target.type === 'Identifier' ? target.name : 'decision.beta',
       method: node.callee.property.name,
       args: node.arguments as Expression[],
     }
+  }
+
+  function checks(arg: Extract<Expression, { type: 'ObjectExpression' }>) {
+    if (arg.properties.length > 16)
+      throw new Error('Limit schemas to 16 checks.')
+    const fields = arg.properties.map(prop => {
+      if (
+        prop.type !== 'ObjectProperty' ||
+        prop.computed ||
+        prop.key.type !== 'Identifier' ||
+        Object.hasOwn(Object.prototype, prop.key.name)
+      )
+        throw new Error('Use named checks.')
+      const value = prop.value as Expression
+      const field =
+        value.type === 'Identifier'
+          ? definitions.get(value.name)
+          : define(value, true)
+      if (!field || 'shape' in field)
+        throw new Error('Use a boolean, options or score check.')
+      return [prop.key.name, field] as const
+    })
+    return Object.fromEntries(fields)
   }
 
   function define(node: Expression, nested = false): Definition {
@@ -272,26 +356,7 @@ export async function runDecision(code: string, input: string) {
       method === 'schema' &&
       arg.type === 'ObjectExpression'
     ) {
-      if (arg.properties.length > 16)
-        throw new Error('Limit schemas to 16 checks.')
-      const fields = arg.properties.map(prop => {
-        if (
-          prop.type !== 'ObjectProperty' ||
-          prop.computed ||
-          prop.key.type !== 'Identifier' ||
-          Object.hasOwn(Object.prototype, prop.key.name)
-        )
-          throw new Error('Use named checks.')
-        const value = prop.value as Expression
-        const field =
-          value.type === 'Identifier'
-            ? definitions.get(value.name)
-            : define(value, true)
-        if (!field || 'shape' in field)
-          throw new Error('Use a boolean, options or score check.')
-        return [prop.key.name, field] as const
-      })
-      return decision.schema(Object.fromEntries(fields))
+      return decision.schema(checks(arg))
     }
     const value = literal(arg)
     if (method === 'boolean' && typeof value === 'string')
@@ -321,6 +386,31 @@ export async function runDecision(code: string, input: string) {
 
   async function execute(node: Expression) {
     const { name, method, args } = call(node)
+    if (name === 'decision.beta' && method === 'triage') {
+      const [source, policy] = args
+      if (
+        args.length !== 2 ||
+        !source ||
+        policy?.type !== 'ObjectExpression'
+      )
+        throw new Error('Use triage(items, { by, priority, include }).')
+      const items = literal(source)
+      if (!Array.isArray(items) || items.length > 32)
+        throw new Error('triage() expects up to 32 items.')
+      const { by, priority, include, ...extra } = checks(policy)
+      if (
+        !by ||
+        !('categorize' in by) ||
+        !priority ||
+        !('rank' in priority) ||
+        (include && !('filter' in include)) ||
+        Object.keys(extra).length
+      )
+        throw new Error(
+          'Use options for by, score for priority and an optional boolean for include.'
+        )
+      return decision.beta.triage(items, { by, priority, include })
+    }
     const values = args.map(arg => literal(arg))
     const [first, second] = values
     const definition:
@@ -329,6 +419,16 @@ export async function runDecision(code: string, input: string) {
           evaluateAll(inputs: unknown[]): Promise<unknown>
         }
       | undefined = definitions.get(name)
+    if (!definition && name !== 'decision')
+      throw new Error('Unknown decision definition "' + name + '".')
+    if (
+      ['evaluateAll', 'filter', 'categorize'].includes(method) &&
+      (!Array.isArray(first) || first.length > 32)
+    )
+      throw new Error(
+        method +
+          '() expects an array of up to 32 items as its first argument.'
+      )
     if (definition && values.length === 1) {
       if (method === 'evaluate') return definition.evaluate(first)
       if (
@@ -376,10 +476,11 @@ export async function runDecision(code: string, input: string) {
       if (
         id.type !== 'Identifier' ||
         !init ||
-        ['decision', 'input'].includes(id.name)
+        id.name === 'decision' ||
+        data.has(id.name)
       ) {
         throw new Error(
-          'Declare a named constant. input and decision are already available.'
+          'Use a named constant that does not conflict with decision or an input variable.'
         )
       }
       if (init.type === 'CallExpression')

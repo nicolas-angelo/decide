@@ -8,17 +8,41 @@
     "docs:dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["PORT", "SITE_URL"],
+      "passThroughEnv": [
+        "PORT",
+        "SITE_URL",
+        "PLAYGROUND_ORIGIN",
+        "VERCEL_APP_CLIENT_ID",
+        "VERCEL_APP_CLIENT_SECRET",
+        "VERCEL",
+        "VERCEL_PROJECT_PRODUCTION_URL",
+        "VERCEL_URL"
+      ],
       "dependsOn": ["build"]
     },
     "docs:check": {
       "inputs": ["apps/docs/**"],
-      "dependsOn": ["build"]
+      "dependsOn": ["build"],
+      "env": [
+        "SITE_URL",
+        "PORT",
+        "VERCEL",
+        "VERCEL_ENV",
+        "VERCEL_PROJECT_PRODUCTION_URL",
+        "VERCEL_URL"
+      ]
     },
     "docs:build": {
       "inputs": ["apps/docs/**"],
-      "env": ["SITE_URL"],
-      "outputs": ["apps/docs/dist/**"],
+      "env": [
+        "SITE_URL",
+        "PORT",
+        "VERCEL",
+        "VERCEL_ENV",
+        "VERCEL_PROJECT_PRODUCTION_URL",
+        "VERCEL_URL"
+      ],
+      "outputs": ["apps/docs/.vercel/output/**"],
       "dependsOn": ["build"]
     }
   }

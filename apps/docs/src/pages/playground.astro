@@ -1,17 +1,18 @@
 ---
+import '../theme.css'
 import Playground from '../playground/Playground'
 import '@fontsource-variable/geist/index.css'
 import '@fontsource-variable/geist-mono/index.css'
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="/logo.svg" />
     <title>Playground · Decide</title>
   </head>
-  <body style="margin:0;background:#0d1018">
+  <body style="margin:0;background-color:#090909">
     <Playground client:only="react" />
     <noscript>Enable JavaScript to try Decide in your browser.</noscript>
   </body>

@@ -5,7 +5,7 @@
   "scripts": {
     "build": "blume build",
     "dev": "blume dev --port ${PORT:-3000}",
-    "typecheck": "blume check && bun src/playground/check.ts"
+    "typecheck": "blume check && bun src/playground/check.ts && bun src/playground/auth-check.ts"
   },
   "devDependencies": {
     "@types/node": "^26",
@@ -18,8 +18,15 @@
     "@types/react-dom": "^19.3.0"
   },
   "dependencies": {
+    "@ai-sdk/gateway": "4.0.181",
     "@babel/parser": "7",
+    "@base-ui/react": "1.10.0",
+    "@codemirror/autocomplete": "6.20.4",
     "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@lezer/highlight": "1.2.5",
     "@uiw/react-codemirror": "^4.25.16",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

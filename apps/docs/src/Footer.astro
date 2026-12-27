@@ -1,0 +1,22 @@
+---
+import "./theme.css"
+import SiteFooter from 'blume/components/layout/SiteFooter.astro'
+---
+<div class="decide-footer">
+  <div class="brand"><img src="/logo.svg" width="22" height="22" alt="" />Decide AI</div>
+  <SiteFooter {...Astro.props} />
+</div>
+<style>
+  .decide-footer { border-top: 1px solid var(--border); padding: 2.5rem 0; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: 1.125rem; font-weight: 600; }
+  .decide-footer :global(footer) { border: 0; }
+  .decide-footer :global(footer > div) { display: flex; flex-direction: column; gap: .5rem; padding: .875rem 0 0; }
+  .decide-footer :global(ul) { margin: 0; gap: .75rem; }
+  .decide-footer :global(a) { color: inherit; }
+</style>
+{/* Local drafts may not exist on the default branch yet. */}
+{import.meta.env.DEV && (
+  <style is:inline>
+    a[href^="https://github.com/nicolas-angelo/decide/edit/"] { display: none !important; }
+  </style>
+)}

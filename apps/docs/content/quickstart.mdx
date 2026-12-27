@@ -5,11 +5,14 @@ description: Install Decide and evaluate a condition in your first server-side s
 
 ## Install Decide
 
-```sh
-bun add decide-ai
-```
-
-Or use `npm install decide-ai`, `pnpm add decide-ai`, or `yarn add decide-ai`.
+<TabbedSnippet
+  commands={{
+    bun: 'bun add decide-ai',
+    npm: 'npm install decide-ai',
+    pnpm: 'pnpm add decide-ai',
+    yarn: 'yarn add decide-ai',
+  }}
+/>
 
 ## Make a decision
 
@@ -35,8 +38,13 @@ Keep the key on the server. A live decision makes a provider request and may inc
 
 ## Add the coding agent skill
 
-If you use Claude Code, Codex, or Cursor, add the Decide AI skill to your project.
+If you use Claude Code, Codex, or Cursor, add the [Decide AI skill](https://skills.sh/nicolas-angelo/decide/decide-ai) to your project.
 
-```sh
-bunx --bun skills add nicolas-angelo/decide
-```
+<TabbedSnippet
+  commands={{
+    bun: 'bunx --bun skills add nicolas-angelo/decide',
+    npm: 'npx skills add nicolas-angelo/decide',
+    pnpm: 'pnpm dlx skills add nicolas-angelo/decide',
+    yarn: 'yarn dlx skills add nicolas-angelo/decide',
+  }}
+/>
