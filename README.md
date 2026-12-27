@@ -44,6 +44,14 @@ if (await decision.is('The customer wants a refund', message)) {
 bun add decide-ai
 ```
 
+## Skill for coding agents
+
+If you use Claude Code, Codex, or Cursor, add the [Decide AI skill](https://skills.sh/nicolas-angelo/decide/decide-ai) to your project.
+
+```sh
+bunx --bun skills add nicolas-angelo/decide
+```
+
 ## Quick start
 
 Set `AI_GATEWAY_API_KEY` in your environment.
@@ -67,14 +75,6 @@ const wantsRefund = await decision.is(
 ## Documentation
 
 Read the [Decide AI docs](https://trydecide.vercel.app/) or browse the [SDK reference](https://trydecide.vercel.app/reference).
-
-## Skill for coding agents
-
-If you use Claude Code, Codex, or Cursor, add the [Decide AI skill](https://skills.sh/nicolas-angelo/decide/decide-ai) to your project.
-
-```sh
-bunx --bun skills add nicolas-angelo/decide
-```
 
 ## Security
 
