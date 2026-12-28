@@ -1,5 +1,11 @@
 # decide-ai
 
+## 0.1.3
+
+### Patch Changes
+
+- bddde11: Fix TypeScript declaration generation for exported decision instances and routes built with bound checks. Inferred types now preserve option labels and chained checks without exposing private symbols.
+
 ## 0.1.2
 
 ### Patch Changes
