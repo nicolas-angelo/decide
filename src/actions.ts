@@ -567,8 +567,9 @@ export function actions(defaults: EvaluateOptions) {
     check: Check<T>,
     config: Options
   ) {
+    // Keep the private symbol out of the inferred public intersection.
+    Object.assign(check, { [settings]: config })
     return Object.assign(check, {
-      [settings]: config,
       configure<C extends Check<T>>(this: C, next: Options): C {
         return Object.assign(
           Object.create(Object.getPrototypeOf(this)),

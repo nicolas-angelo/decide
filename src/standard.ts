@@ -208,12 +208,17 @@ function createBinder(options: EvaluateOptions) {
   function input<I extends Standard>(schema: I) {
     function checks<S extends Shape>(shape: S) {
       const decisions = d.schema(shape)
+      // Emit the plain values in consumer declarations, without bound check methods.
+      type Values = { [K in keyof S]: S[K]['output'] }
+      const output: Schema<Values, Values> = decisions.output
       function finish<M extends Mode>(mode: M) {
-        return (overrides?: Partial<EvaluateOptions>) =>
+        return (
+          overrides?: Partial<EvaluateOptions>
+        ): Schema<InferInput<I>, Result<M, InferOutput<I>, Values>> =>
           bind<S, I, M>(decisions, { ...overrides, input: schema, mode })
       }
       return {
-        output: decisions.output,
+        output,
         validate: finish('validate'),
         transform: finish('transform'),
         enrich: finish('enrich'),
@@ -238,13 +243,16 @@ function createBinder(options: EvaluateOptions) {
   return Object.assign(bind, { input })
 }
 
-type Factory = ReturnType<typeof actions> & ReturnType<typeof createBinder>
+export type DecisionInstance<M extends DecisionModel = DecisionModel> =
+  ReturnType<typeof actions> &
+    ReturnType<typeof createBinder> & { readonly model: M }
+
 export function createDecisions<const M extends DecisionModel>(
   options: Omit<EvaluateOptions, 'model'> & { model: M }
-): Factory & { readonly model: M }
+): DecisionInstance<M>
 export function createDecisions(
   options?: Omit<EvaluateOptions, 'model'> & { model?: undefined }
-): Factory & { readonly model: typeof defaultModel }
+): DecisionInstance<typeof defaultModel>
 export function createDecisions(options: Partial<EvaluateOptions> = {}) {
   const model = options.model ?? defaultModel
   const config = configured({ ...options, model })
