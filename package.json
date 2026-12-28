@@ -65,6 +65,7 @@
     "test:watch": "bun test --watch ./test/unit",
     "test:update": "bun test --update-snapshots ./test/unit",
     "test:integration": "bun run build && bun test --check --path-ignore-patterns \"\" ./test/integration",
+    "test:declarations": "bash .github/declarations/check.sh",
     "test:live": "bun run typecheck && bun test --check --path-ignore-patterns \"\" --timeout 15000 ./test/live",
     "docs:install": "bun install --cwd apps/docs --frozen-lockfile",
     "docs:dev": "bun run --cwd apps/docs dev",

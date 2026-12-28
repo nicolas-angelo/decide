@@ -6,7 +6,11 @@ export {
   type Adapter,
   type BranchContext,
 } from '@/actions'
-export { createDecisions, standard } from '@/standard'
+export {
+  createDecisions,
+  standard,
+  type DecisionInstance,
+} from '@/standard'
 export {
   d,
   DecisionsError,
