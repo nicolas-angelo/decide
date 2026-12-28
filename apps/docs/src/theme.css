@@ -91,6 +91,15 @@
   font-weight: 500;
 }
 
+@media (width < 48rem) {
+  [data-blume-header] a[href='/playground'] {
+    display: inline-flex;
+    order: 1;
+    padding-inline: 0.375rem;
+    color: var(--accent);
+  }
+}
+
 /* Keep Blume's native drawer toggle and animate its three strokes. */
 [data-blume-header] [data-blume-nav-toggle] {
   position: relative;
