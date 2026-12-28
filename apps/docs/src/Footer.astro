@@ -20,3 +20,14 @@ import SiteFooter from 'blume/components/layout/SiteFooter.astro'
     a[href^="https://github.com/nicolas-angelo/decide/edit/"] { display: none !important; }
   </style>
 )}
+<script>
+  const mobile = window.matchMedia('(width < 48rem)')
+  function updatePlaygroundLabel() {
+    const link = document.querySelector('[data-blume-header] a[href="/playground"]')
+    if (link) link.textContent = mobile.matches ? 'Try It' : 'Playground'
+  }
+
+  updatePlaygroundLabel()
+  mobile.addEventListener('change', updatePlaygroundLabel)
+  document.addEventListener('astro:page-load', updatePlaygroundLabel)
+</script>
